@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lawyer Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* ===== HEADER ===== */
+.header{
+    background:#1e3c72;
+    color:white;
+    padding:15px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.header-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.header-left h2{
+    cursor:pointer;
+    background:#ffc107;
+    color:black;
+    padding:8px 14px;
+    border-radius:8px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.header-right img{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+}
+
+.logout{
+    background:#dc3545;
+    border:none;
+    color:white;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* ===== MAIN ===== */
+.main{
+    padding:25px;
+}
+
+/* ===== PROFILE CARD ===== */
+.profile-card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.profile-info p{
+    margin:6px 0;
+}
+
+/* ===== STATS ===== */
+.stats{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.stat-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.stat-box h3{
+    color:#1e3c72;
+}
+
+/* ===== SECTION ===== */
+.section{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+.section h3{
+    margin-bottom:15px;
+    color:#1e3c72;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+.action-btn{
+    padding:6px 10px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-right:5px;
+}
+
+.view{ background:#0d6efd; color:white; }
+.update{ background:#198754; color:white; }
+.notes{ background:#6f42c1; color:white; }
+
+.accept{ background:#198754; color:white; }
+.reject{ background:#dc3545; color:white; }
+
+/* ===== FOOTER SETTINGS ===== */
+.settings button{
+    padding:10px 15px;
+    margin-right:10px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:#1e3c72;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <h2 onclick="goToAI()">AI LEGAL ADVISORY SYSTEM</h2>
+    </div>
+
+    <div class="header-right">
+        <span id="lawyerName">Lawyer</span>
+        <img src="https://via.placeholder.com/40" alt="Profile">
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<div class="main">
+
+    <!-- PROFILE SUMMARY -->
+    <div class="profile-card">
+        <div class="profile-info">
+            <h3>Profile Summary</h3>
+            <p><b>Name:</b> <span id="pName"></span></p>
+            <p><b>Email:</b> <span id="pEmail"></span></p>
+            <p><b>Phone:</b> <span id="pPhone"></span></p>
+            <p><b>Experience:</b> <span id="pExp"></span> years</p>
+            <p><b>Specialization:</b> Criminal Law</p>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-box">
+            <h3>24</h3>
+            <p>Total Clients</p>
+        </div>
+        <div class="stat-box">
+            <h3>8</h3>
+            <p>Active Cases</p>
+        </div>
+        <div class="stat-box">
+            <h3>12</h3>
+            <p>Completed Cases</p>
+        </div>
+        <div class="stat-box">
+            <h3>4</h3>
+            <p>Pending Requests</p>
+        </div>
+    </div>
+
+    <!-- CASE MANAGEMENT -->
+    <div class="section">
+        <h3>Case Management</h3>
+        <table>
+            <tr>
+                <th>Case ID</th>
+                <th>Client</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            <tr>
+                <td>#C101</td>
+                <td>Rahul Sharma</td>
+                <td>Criminal</td>
+                <td>Open</td>
+                <td>
+                    <button class="action-btn view">View</button>
+                    <button class="action-btn update">Update</button>
+                    <button class="action-btn notes">Notes</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- CLIENT REQUESTS -->
+    <div class="section">
+        <h3>Client Requests</h3>
+        <p><b>Anjali Verma:</b> Property dispute consultation</p>
+        <button class="action-btn accept">Accept</button>
+        <button class="action-btn reject">Reject</button>
+    </div>
+
+    <!-- APPOINTMENTS -->
+    <div class="section">
+        <h3>Appointments</h3>
+        <p>10 Feb 2026 | 11:00 AM | Online</p>
+        <button class="action-btn view">Join Meeting</button>
+    </div>
+
+    <!-- DOCUMENTS -->
+    <div class="section">
+        <h3>Documents</h3>
+        <input type="file">
+        <p>Client_Affidavit.pdf</p>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="section">
+        <h3>Notifications</h3>
+        <ul>
+            <li>New client request received</li>
+            <li>Case #C101 updated</li>
+            <li>Appointment reminder</li>
+        </ul>
+    </div>
+
+    <!-- EARNINGS -->
+    <div class="section">
+        <h3>Earnings</h3>
+        <p><b>Total:</b> ₹85,000</p>
+        <p><b>Pending:</b> ₹15,000</p>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="section settings">
+        <h3>Settings</h3>
+        <button>Edit Profile</button>
+        <button>Change Password</button>
+        <button>Availability</button>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("lawyerName").innerText =
+    localStorage.getItem("lawyerName") || "Lawyer";
+
+document.getElementById("pName").innerText =
+    localStorage.getItem("lawyerName") || "-";
+
+document.getElementById("pEmail").innerText =
+    localStorage.getItem("lawyerEmail") || "-";
+
+document.getElementById("pPhone").innerText =
+    localStorage.getItem("lawyerPhone") || "-";
+
+document.getElementById("pExp").innerText =
+    localStorage.getItem("lawyerExperience") || "-";
+
+function logout(){
+    localStorage.clear();
+    window.location.href = "role_select.html";
+}
+
+function goToAI(){
+    window.location.href = "ai_legalchatbot.html";
+}
+</script>
+
+</body>
+</html>

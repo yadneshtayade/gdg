@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lawyer Information</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.form-container{
+    background:white;
+    width:400px;
+    padding:35px;
+    border-radius:14px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+    color:#444;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#0d6efd;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    background:#0d6efd;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0b5ed7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2>Lawyer Sign In</h2>
+
+    <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+    </div>
+
+    <div class="input-group">
+        <label>Email (Gmail)</label>
+        <input type="email" id="email" placeholder="example@gmail.com">
+    </div>
+
+    <div class="input-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="10 digit number">
+    </div>
+
+    <div class="input-group">
+        <label>Experience (Years)</label>
+        <input type="number" id="experience" placeholder="e.g. 5">
+    </div>
+
+    <button onclick="signInLawyer()">Sign In</button>
+</div>
+
+<script>
+function signInLawyer(){
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let experience = document.getElementById("experience").value.trim();
+
+    if(name === "" || email === "" || phone === "" || experience === ""){
+        alert("Please fill all details");
+        return;
+    }
+
+    if(phone.length !== 10){
+        alert("Enter valid 10-digit phone number");
+        return;
+    }
+
+    // Optional: store data
+    localStorage.setItem("lawyerName", name);
+    localStorage.setItem("lawyerEmail", email);
+    localStorage.setItem("lawyerPhone", phone);
+    localStorage.setItem("lawyerExperience", experience);
+
+    // Redirect to dashboard
+    window.location.href = "lawyer_dashboard.html";
+}
+</script>
+
+</body>
+</html>

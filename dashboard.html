@@ -1,11 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<title>Role Selection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    width:360px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 15px 30px rgba(0,0,0,0.25);
+}
+
+h2{
+    margin-bottom:25px;
+    color:#333;
+}
+
+.role-btn{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    color:white;
+    transition:0.3s;
+}
+
+.lawyer{ background:#0d6efd; }
+.customer{ background:#198754; }
+.admin{ background:#dc3545; }
+
+.role-btn:hover{
+    transform:scale(1.03);
+    opacity:0.9;
+}
+
+/* ===== MODAL ===== */
+.modal{
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-box{
+    background:white;
+    padding:30px;
+    width:300px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.modal-box h3{
+    margin-bottom:20px;
+}
+
+.choice-btn{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    color:white;
+}
+
+.old{ background:#0dcaf0; }
+.new{ background:#6f42c1; }
+.cancel{ background:#6c757d; }
+</style>
 </head>
+
 <body>
-    this is dashboard
+
+<div class="container">
+    <h2>Select Your Role</h2>
+
+    <button class="role-btn lawyer" onclick="openChoice('lawyer')">Lawyer</button>
+    <button class="role-btn customer" onclick="openChoice('customer')">Customer</button>
+    <button class="role-btn admin" onclick="goAdmin()">Admin</button>
+</div>
+
+<!-- OLD / NEW MODAL -->
+<div class="modal" id="choiceModal">
+    <div class="modal-box">
+        <h3 id="modalTitle">Select Option</h3>
+
+        <button class="choice-btn old" onclick="redirect('old')">Old</button>
+        <button class="choice-btn new" onclick="redirect('new')">New</button>
+        <button class="choice-btn cancel" onclick="closeModal()">Cancel</button>
+    </div>
+</div>
+
+<script>
+let selectedRole = "";
+
+function openChoice(role){
+    selectedRole = role;
+    document.getElementById("choiceModal").style.display = "flex";
+    document.getElementById("modalTitle").innerText =
+        role.charAt(0).toUpperCase() + role.slice(1) + " - Choose";
+}
+
+function closeModal(){
+    document.getElementById("choiceModal").style.display = "none";
+}
+
+function redirect(type){
+    if(selectedRole === "lawyer"){
+        if(type === "old"){
+            window.location.href = "lawyer_dashboard.html";
+        } else {
+            window.location.href = "lawyer_new.html";
+        }
+    }
+
+    if(selectedRole === "customer"){
+        if(type === "old"){
+            window.location.href = "customer_dashboard.html";
+        } else {
+            window.location.href = "customer_new.html";
+        }
+    }
+}
+
+function goAdmin(){
+    window.location.href = "admin.html";
+}
+</script>
+
 </body>
 </html>
